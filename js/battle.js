@@ -32,8 +32,8 @@ function dexS(m){G.dex.s[m.s]=1}
 function dexC(m){G.dex.s[m.s]=1;G.dex.c[m.s]=1}
 function wxDm(a,mv){if(!WX||!B||a!==B.pm)return 1;if(WX===1&&mv[1]===1)return .5;if(WX===4&&SP[a.s].t!==7)return .85;return 1}
 function calcDmg(a,d,mv){
-const e=EF[mv[1]][SP[d.s].t],stab=SP[a.s].t===mv[1]?1.5:1,crit=Math.random()<.0625;
-let dm=Math.floor((((2*a.l/5+2)*mv[2]*atkV(a)/defV(d))/50+2)*stab*e*(crit?1.5:1)*(.85+Math.random()*.15)*wxDm(a,mv));
+const e=EF[mv[1]][SP[d.s].t],stab=SP[a.s].t===mv[1]?1.5:1,crit=bRnd()<.0625;
+let dm=Math.floor((((2*a.l/5+2)*mv[2]*atkV(a)/defV(d))/50+2)*stab*e*(crit?1.5:1)*(.85+bRnd()*.15)*wxDm(a,mv));
 if(e>0&&dm<1)dm=1;
 return{dm,e,crit}}
 function firstAlive(){for(let i=0;i<G.party.length;i++)if(G.party[i].hp>0)return i;return -1}
@@ -51,13 +51,13 @@ const n=(pl?'':'상대 ')+nm(a);
 if(a.st===3){
 if(a.sc>0){a.sc--;yield* say(eunn(n)+' 쿨쿨 잠들어 있다!',26);return false}
 a.st=0;yield* say(eunn(n)+' 눈을 떴다!',24)}
-else if(a.st===2&&Math.random()<.25){yield* say(eunn(n)+' 몸이 저려서 움직일 수 없다!',26);return false}
+else if(a.st===2&&bRnd()<.25){yield* say(eunn(n)+' 몸이 저려서 움직일 수 없다!',26);return false}
 return true}
 function* inflict(d,k,pl,show){
 const n=(pl?'상대 ':'')+nm(d),t=SP[d.s].t;
 if(d.st!==0){if(show)yield* say('하지만 아무 일도 일어나지 않았다!',26);return}
 if((k===4&&t===1)||(k===2&&t===4)){if(show)yield* say(eunn(n)+' 영향을 받지 않는다!',26);return}
-d.st=k;if(k===3)d.sc=1+((Math.random()*3)|0);
+d.st=k;if(k===3)d.sc=1+((bRnd()*3)|0);
 sfx('ball');
 yield* say(eunn(n)+' '+['','독에 걸렸다!','몸이 저려 움직이기 힘들어졌다!','깊이 잠들었다!','화상을 입었다!'][k],28)}
 function* statusMove(a,d,mv,pl){
@@ -87,10 +87,10 @@ if(mi>=0)a.pp[mi]--;
 yield* say((pl?'':'상대 ')+nm(a)+'의 '+mv[0]+'!',22);
 if(pl)B.lp=8;else B.lf=8;
 yield* wait(10);
-if(Math.random()*100>=mv[3]*(pl?wxAcc(a):1)){yield* say('하지만 빗나갔다!',22);return false}
+if(bRnd()*100>=mv[3]*(pl?wxAcc(a):1)){yield* say('하지만 빗나갔다!',22);return false}
 if(mv[2]===0){yield* statusMove(a,d,mv,pl);return false}
 const r=calcDmg(a,d,mv);
-if(!pl)r.dm=Math.max(1,Math.floor(r.dm*.7));
+if(!pl&&!Duel.on)r.dm=Math.max(1,Math.floor(r.dm*.7));
 d.hp=Math.max(0,d.hp-r.dm);
 if(!pl&&B.tr&&B.tr.safe&&d.hp<=0){d.hp=1;B.saved=true}
 if(pl)B.bf=18;else B.bp=18;
@@ -101,7 +101,7 @@ if(B.saved){B.saved=false;yield* say(eunn(nm(d))+' 간신히 버텼다!',26)}
 if(r.crit)yield* say('급소에 맞았다!',20);
 if(r.e>1)yield* say('효과가 굉장했다!',22);else if(r.e<1&&r.e>0)yield* say('효과가 별로인 듯하다...',22);
 const ef=mv[5];
-if(ef&&ef[0]==='s'&&d.hp>0&&Math.random()*100<ef[2])yield* inflict(d,ef[1],pl,false);
+if(ef&&ef[0]==='s'&&d.hp>0&&bRnd()*100<ef[2])yield* inflict(d,ef[1],pl,false);
 return d.hp<=0}
 function* sendOut(i){B.pi=i;B.pm=G.party[i];B.xs.l=B.pm.l;B.xs.x=B.pm.x;B.dp=B.pm.hp;B.fp=0;B.showP=true;yield* say('가라! '+nm(B.pm)+'!',26)}
 function* gainXp(m,xp){

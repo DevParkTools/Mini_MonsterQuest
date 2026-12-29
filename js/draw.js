@@ -77,6 +77,7 @@ ctx.drawImage(spr,0,0,192,192*(1-ff),x,y+48*ff,48,48*(1-ff))}
 function stag(x,y,k){ctx.font=F7;const w=(ctx.measureText(STN[k]).width|0)+6;ctx.fillStyle=STC[k];ctx.fillRect(x,y,w,9);txt(STN[k],x+3,y,F7,'#fff')}
 function mball(x,y,dead){ctx.drawImage(dead?ORBX:ORB,x-1,y-1,9,9)}
 function bgKey(){
+if(Duel.on)return 'grass';
 if(G.surf)return 'water';
 const r=cur.rp;
 if(r===SND)return 'sand';
@@ -99,7 +100,7 @@ if(!b.hideF){
 box(4,6,92,38);txt(nm(fm),10,8,F9);ctx.textAlign='right';txt('Lv'+fm.l,90,10,F8);ctx.textAlign='left';
 txt('HP',10,23,F7);bar(23,24,66,b.df,fm.mhp);
 const fn=b.tr?b.foes.length:1;
-for(let i=0;i<fn;i++)mball(10+i*8,33,b.tr?(i<b.fi||b.foes[i].hp<=0):b.fm.hp<=0);
+for(let i=0;i<fn;i++)mball(10+i*8,33,b.tr?((!Duel.on&&i<b.fi)||b.foes[i].hp<=0):b.fm.hp<=0);
 if(fm.st)stag(62,33,fm.st)}
 box(68,50,90,48);
 const pn=G.party.length;

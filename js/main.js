@@ -106,7 +106,8 @@ if(B){if(B.bp>0)B.bp--;if(B.bf>0)B.bf--;if(B.lp>0)B.lp--;if(B.lf>0)B.lf--}
 if(P.s&&!script&&mode==='world'&&G)script=settingsOnly();
 if(P.i&&!script&&mode==='world'&&G)script=bagOnly();
 if(P.k&&!script&&mode==='world'&&G)script=monOnly();
-if(script){const s=script,r=s.next();if(r.done&&script===s)script=null}
+if((Duel.on&&Duel.m.over)||Duel.menu){P.a=false;P.b=false}
+else if(script){const s=script,r=s.next();if(r.done&&script===s)script=null}
 else if(mode==='world'&&G)updWorld();
 if(mode==='world'){grassUpd();if(ban.f>0)ban.f--}
 P.a=false;P.b=false;P.m=false;P.s=false;P.i=false;P.k=false}
