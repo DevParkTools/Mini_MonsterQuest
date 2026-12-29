@@ -144,7 +144,7 @@ vBar()}}
 Duel.setup({
 game:'Mini_MonsterQuest',title:'지구 생물 대표 선발전',desc:'다섯 마리 중 세 마리를 골라 겨룹니다. 셋이 모두 쓰러지면 집니다.',top:6,topTall:'calc(90vw + 10px)',side:true,
 theme:{accent:'#8ff07a',accentInk:'#14301c',bg:'#182040',ink:'#f0fff0',line:'#8ff07a'},
-launcher:{text:'대전하기',css:'left:calc(env(safe-area-inset-left,0px) + 12px + clamp(0px,(100vh - 100vw) * 1000,50vw - 63px));top:calc(env(safe-area-inset-top,0px) + 12px + clamp(0px,(100vh - 100vw) * 1000,90vw + 8px))',when:()=>mode==='title'&&!TT.go},
+launcher:{text:'대전하기',css:'left:calc(env(safe-area-inset-left,0px) + 12px + clamp(0px,(100vh - 100vw) * 1000,50vw - 63px));top:calc(env(safe-area-inset-top,0px) + 12px + clamp(0px,(100vh - 100vw) * 1000,90vw + 8px))',when:()=>!DPSettings.isOpen&&mode==='title'&&!TT.go},
 prepare(m){
 G=newG();B=null;WX=0;
 ui.dlg=null;ui.menu=null;ui.scr=null;ui.lvup=null;ui.evo=null;ui.end=null;ui.heal=null;
@@ -164,4 +164,4 @@ ui.dlg=null;ui.menu=null;ui.scr=null;
 fadeA=0;flash=0;
 script=titleScript()}
 });
-DPRotate.button({css:'left:calc(17px + clamp(0px,(100vh - 100vw) * 1000,50vw - 63px));top:calc(70px + clamp(0px,(100vh - 100vw) * 1000,90vw + 8px))',when:()=>mode==='title'&&!TT.go&&!Duel.on&&!Duel.menu});
+DPRotate.button({css:'left:calc(17px + clamp(0px,(100vh - 100vw) * 1000,50vw - 63px));top:calc(70px + clamp(0px,(100vh - 100vw) * 1000,90vw + 8px))',when:()=>!DPSettings.isOpen&&mode==='title'&&!TT.go&&!Duel.on&&!Duel.menu});

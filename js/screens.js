@@ -89,28 +89,16 @@ m.mv[i]=mid;m.pp[i]=mv[4]}
 sfx('lv');
 yield* say(eunn(nm(m))+' '+eul(mv[0])+' 배웠다!',30);
 return true}
-function toggleFull(){
-try{
-if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen()}
-else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})
-}catch(e){}}
+let wantReset=false;
 function* settings(){
-let sel=0;
-for(;;){
-const items=['효과음  '+(S.snd?'켜짐':'꺼짐'),'음악  '+(S.bgm?'켜짐':'꺼짐'),'음량  '+['작게','보통','크게'][S.vol],'이동 속도  '+['느림','보통','빠름'][S.spd],'글자 속도  '+(S.fast?'빠름':'보통'),'조이스틱  '+['자동','항상 표시','숨김'][S.joy],'전체 화면  '+(document.fullscreenElement?'켜짐':'꺼짐'),'화면 회전  '+(DPRotate.on?'켜짐':'꺼짐'),'처음부터 다시 시작','닫기'];
-const i=yield* menu(items,6,2,148,1,true,sel,13);
-if(i<0||i===9)return '';
-sel=i;
-if(i===0){S.snd=!S.snd;saveS();if(S.snd){ac();sfx('ok')}}
-else if(i===1){S.bgm=!S.bgm;saveS()}
-else if(i===2){S.vol=(S.vol+1)%3;saveS();ac();if(mg)mg.gain.value=.5*VOLM[S.vol];sfx('ok')}
-else if(i===3){S.spd=(S.spd+1)%3;saveS()}
-else if(i===4){S.fast=!S.fast;saveS()}
-else if(i===5){S.joy=(S.joy+1)%3;saveS();resize()}
-else if(i===6){toggleFull();yield* wait(20)}
-else if(i===7){DPRotate.toggle();yield* wait(6)}
-else{
-if(yield* yn('정말 처음부터 다시 시작할까요?\n모든 진행이 사라집니다.')){yield* fade(1,14);resetGame();return 'restart'}}}}
+wantReset=false;
+DPSettings.open();
+while(DPSettings.isOpen)yield;
+if(!wantReset)return '';
+wantReset=false;
+yield* fade(1,14);
+resetGame();
+return 'restart'}
 function* settingsOnly(){yield* settings()}
 function* bagOnly(){yield* bagField()}
 function* monOnly(){if(G.party.length)yield* partyScreen('view','생물체 상태');else yield* say('아직 생물체가 없다.',24)}

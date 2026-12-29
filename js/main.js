@@ -3,16 +3,16 @@ const TOUCH=('ontouchstart' in window)||(window.matchMedia&&matchMedia('(pointer
 function showCtl(){return S.joy===1||(S.joy===0&&TOUCH)}
 function resize(){
 const vw=innerWidth,vh=innerHeight,sc=showCtl(),port=vh>vw;
-wrap.className=sc?(port?'port':'land'):'noctl';
+wrap.className=(sc?(port?'port':'land'):'noctl')+(S.lefty?' lefty':'');wrap.style.setProperty('--po',S.po);
 let aw=vw,ah=vh;
 if(sc){if(port)ah=vh-Math.min(300,vh*.4);else aw=vw-2*Math.min(150,vw*.16)}
 let tv=Math.round(H*aw/ah);tv=Math.max(W,Math.min(288,tv));tv-=tv%2;
 VW=tv;OX=(VW-W)/2;
 const s=Math.min(aw/VW,ah/H);
 cv.style.width=Math.floor(VW*s)+'px';cv.style.height=Math.floor(H*s)+'px';
-K=Math.max(3,Math.min(12,Math.ceil(s*(window.devicePixelRatio||1))));
+K=Math.max(3,Math.min(12,Math.ceil(s*DPQuality.ratio)));
 if(cv.width!==VW*K||cv.height!==H*K){cv.width=VW*K;cv.height=H*K}
-if(sc){const r=leftEl.getBoundingClientRect();const u=Math.max(80,Math.min(170,Math.min(r.width,r.height)*.86));wrap.style.setProperty('--u',u+'px')}}
+if(sc){const r=leftEl.getBoundingClientRect();const u=Math.max(80,Math.min(170,Math.min(r.width,r.height)*.86))*S.ps;wrap.style.setProperty('--u',u+'px')}}
 let joyId=-1,jcx=0,jcy=0,jr=1;
 function joyUpdate(e){
 const dx=e.clientX-jcx,dy=e.clientY-jcy,m=Math.hypot(dx,dy),lim=jr*.6,k=m>lim?lim/m:1;

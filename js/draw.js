@@ -3,6 +3,16 @@ let alpha=0;
 const rp=v=>Math.round(v*K)/K;
 function exo(e){return e.mv>0?DX[e===P1?e.d:e.sd]*e.sp*alpha:0}
 function eyo(e){return e.mv>0?DY[e===P1?e.d:e.sd]*e.sp*alpha:0}
+const TLC=[],TL1=document.createElement('canvas'),tl1=TL1.getContext('2d');let TLK=0;TL1.width=TL1.height=128;
+function tileC(id){
+if(TLK!==K){TLC.length=0;TLK=K}
+let c=TLC[id];
+if(c)return c;
+const n=TS*K,g=(c=document.createElement('canvas')).getContext('2d');c.width=c.height=n;
+tl1.clearRect(0,0,128,128);tl1.drawImage(TILES,id*128+4,0,120,128,0,0,128,128);
+g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(TL1,0,0,n,n);
+if(TILES.complete&&TILES.naturalWidth)TLC[id]=c;
+return c}
 function drawSpr(k,f,x,y,z){ctx.drawImage(SPR[k],f*128,0,128,128,x,y,z,z)}
 const GFR={[GRT]:46,[SNT]:47,[SDT]:48};
 function drawEnt(e,cx,cy){
@@ -23,7 +33,7 @@ const x0=Math.max(0,Math.floor(cx/TS)),x1=Math.min(m.w-1,Math.floor((cx+VW-1)/TS
 const wf=(fr>>5)&1;
 for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
 let id=m.t[y*m.w+x];if(id===WAT)id+=wf;
-ctx.drawImage(TILES,id*64,0,64,64,rp(x*TS-cx),rp(y*TS-cy),TS,TS)}
+ctx.drawImage(tileC(id),rp(x*TS-cx),rp(y*TS-cy),TS,TS)}
 if(m.k==='lab'&&!G.flags.starter){
 for(let i=0;i<3;i++)ctx.drawImage(ORB,rp((3+i)*TS+3-cx),rp(2*TS+2-cy),10,10)}
 if(m.lbl)drawLbl(m,cx,cy);
@@ -40,7 +50,7 @@ const gtx=((P1.x*TS+P1.ox+exo(P1)+8)/TS)|0,gty=((P1.y*TS+P1.oy+eyo(P1)+8)/TS)|0;
 const gti=(gtx>=0&&gty>=0&&gtx<m.w&&gty<m.h)?m.t[gty*m.w+gtx]:0;
 if(ENC[gti]){
 const sx=rp(P1.x*TS+P1.ox+exo(P1)-cx),sy=rp(P1.y*TS+P1.oy+eyo(P1)-cy);
-ctx.drawImage(TILES,GFR[gti]*64,0,64,64,sx,sy,TS,TS)}
+ctx.drawImage(tileC(GFR[gti]),sx,sy,TS,TS)}
 for(let i=0;i<m.npcs.length;i++)if(m.npcs[i].y>P1.y)drawEnt(m.npcs[i],cx,cy);
 for(let i=0;i<GPN;i++)if(gpl[i]>0){ctx.fillStyle=gpl[i]&4?'#58c040':'#2f8a2c';ctx.fillRect(rp(gpx[i]-cx),rp(gpy[i]-cy),2,2)}
 if(m.night)drawNight(cx,cy,x0,x1,y0,y1);
@@ -73,7 +83,7 @@ const sx=rp(x*TS-cx)+((x*5+y*3)%10)+2,sy=rp(y*TS-cy)+((x*3+y*7)%10)+2;
 ctx.fillStyle='#fff8c8';ctx.fillRect(sx,sy-1,1,3);ctx.fillRect(sx-1,sy,3,1)}}
 function dMon(spr,x,y,ff,flip){
 if(ff>=1)return;
-ctx.drawImage(spr,0,0,192,192*(1-ff),x,y+48*ff,48,48*(1-ff))}
+ctx.drawImage(spr,0,0,384,384*(1-ff),x,y+48*ff,48,48*(1-ff))}
 function stag(x,y,k){ctx.font=F7;const w=(ctx.measureText(STN[k]).width|0)+6;ctx.fillStyle=STC[k];ctx.fillRect(x,y,w,9);txt(STN[k],x+3,y,F7,'#fff')}
 function mball(x,y,dead){ctx.drawImage(dead?ORBX:ORB,x-1,y-1,9,9)}
 function bgKey(){
@@ -88,7 +98,7 @@ if(cur.t[0]===IWL)return 'indoor';
 return 'grass'}
 function drawBattle(){
 const bk=bgKey();
-ctx.fillStyle='#dfeedd';ctx.fillRect(-OX,0,VW,100);ctx.drawImage(BBG[bk],(288-VW)*2,0,VW*4,400,-OX,0,VW,100);ctx.fillStyle='#f4f4ea';ctx.fillRect(-OX,100,VW,44);
+ctx.fillStyle='#dfeedd';ctx.fillRect(-OX,0,VW,100);ctx.drawImage(BBG[bk],(288-VW)*4,0,VW*8,800,-OX,0,VW,100);ctx.fillStyle='#f4f4ea';ctx.fillRect(-OX,100,VW,44);
 ctx.drawImage(PLT2[bk],84,41,80,24);ctx.drawImage(PLT2[bk],-2,83,80,24);ctx.fillStyle='#f4f4ea';ctx.fillRect(-OX,100,VW,44);
 const b=B;
 if(b.trShow){drawSpr(b.tr.ch,0,100,6,48)}

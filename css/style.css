@@ -19,3 +19,6 @@ html,body{margin:0;height:100%;background:#0b0b10;overflow:hidden;touch-action:n
 .gear.on{background:rgba(255,255,255,.4)}
 .pill{position:absolute;right:7%;bottom:8%;padding:.55em 1.1em;border-radius:999px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.38);color:#fff;font:bold 13px sans-serif;touch-action:none}
 body.ontitle #topbar,body.ontitle #left,body.ontitle #right{visibility:hidden}
+#joy,.btn,.pill{opacity:var(--po,1)}
+#wrap.lefty #left{grid-area:r}
+#wrap.lefty #right{grid-area:l}
