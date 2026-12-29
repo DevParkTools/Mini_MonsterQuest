@@ -164,3 +164,4 @@ ui.dlg=null;ui.menu=null;ui.scr=null;
 fadeA=0;flash=0;
 script=titleScript()}
 });
+DPRotate.button({css:'left:calc(17px + clamp(0px,(100vh - 100vw) * 1000,50vw - 63px));top:calc(70px + clamp(0px,(100vh - 100vw) * 1000,90vw + 8px))',when:()=>mode==='title'&&!TT.go&&!Duel.on&&!Duel.menu});
