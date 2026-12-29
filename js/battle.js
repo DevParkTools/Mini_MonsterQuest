@@ -289,8 +289,8 @@ for(let i=0;i<G.party.length;i++){const m=G.party[i];m.st=0;m.sc=0;m.ga=0;m.gd=0
 const res=b.result;B=null;
 return res}
 function* transition(){
-for(let i=0;i<3;i++){flash=1;yield* wait(4);flash=0;yield* wait(4)}
-yield* fade(1,14)}
+for(let i=0;i<3;i++){flash=1;yield* wait(4);flash=0;zoomFx=.05+i*.06;yield* wait(4)}
+yield* fade(1,14);zoomFx=0}
 function* evolve(m){
 const sp=SP[m.s],to=sp.evT;
 yield* fade(1,10);

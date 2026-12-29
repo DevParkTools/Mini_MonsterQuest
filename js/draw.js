@@ -23,6 +23,17 @@ const x=rp(e.x*TS+e.ox+exo(e)-cx),y=rp(e.y*TS+e.oy+eyo(e)-cy-2);
 if(e.mon!==undefined){const bob=((fr>>4)&1);ctx.drawImage(MS[e.mon],x-4,y-6-bob,24,24);return}
 drawSpr(e.ch,f,x,y,16);
 if(excl===e){ctx.fillStyle='#e02020';ctx.fillRect(x+7,y-9,2,5);ctx.fillRect(x+7,y-3,2,2)}}
+const flowW=new DPFx.Water('#ffffff',.6,.5);
+function drawFlow(m,cx,cy,x0,x1,y0,y1){
+let n=0;
+ctx.save();ctx.translate(-cx,-cy);ctx.beginPath();
+for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+if(m.t[y*m.w+x]!==WAT)continue;
+let e=x;while(e<x1&&m.t[y*m.w+e+1]===WAT)e++;
+ctx.rect(x*TS,y*TS,(e-x+1)*TS,TS);x=e;n++}
+if(n){ctx.fillStyle=flowW.pattern(ctx,fr/60);ctx.fill()}
+ctx.restore()}
+let zoomFx=0;
 function drawWorld(){
 const m=cur,mw=m.w*TS,mh=m.h*TS;
 let cx=P1.x*TS+P1.ox+exo(P1)+8-(VW>>1),cy=P1.y*TS+P1.oy+eyo(P1)+8-72;
@@ -34,6 +45,7 @@ const wf=(fr>>5)&1;
 for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
 let id=m.t[y*m.w+x];if(id===WAT)id+=wf;
 ctx.drawImage(tileC(id),rp(x*TS-cx),rp(y*TS-cy),TS,TS)}
+if(DPFx.ok)drawFlow(m,cx,cy,x0,x1,y0,y1);
 if(m.k==='lab'&&!G.flags.starter){
 for(let i=0;i<3;i++)ctx.drawImage(ORB,rp((3+i)*TS+3-cx),rp(2*TS+2-cy),10,10)}
 if(m.lbl)drawLbl(m,cx,cy);
@@ -394,5 +406,6 @@ if(ui.scr)drawScr();
 if(ui.menu)drawMenu();
 if(ui.dlg)drawDlg();
 ctx.setTransform(K,0,0,K,0,0);
+if(zoomFx>0&&mode==='world')DPFx.blur(ctx,cv.width/2,cv.height*.47,zoomFx);
 if(flash){ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(0,0,VW,H)}
 if(fadeA>0){ctx.fillStyle='rgba(0,0,0,'+fadeA+')';ctx.fillRect(0,0,VW,H)}}

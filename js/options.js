@@ -3,6 +3,7 @@ DPSettings.setup({
 theme:{bg:'#17143a',text:'#f4f2ff',accent:'#8cf070',accentText:'#17143a',line:'#0b0b1a',off:'#4c4888'},
 onChange:saveS,
 rows:[
+DPFx.row,
 {tab:'sound',type:'toggle',label:'배경음',get:()=>S.bgm,set:v=>{S.bgm=v}},
 {tab:'sound',type:'toggle',label:'효과음',get:()=>S.snd,set:v=>{S.snd=v;ac();sfx('ok')}},
 {tab:'sound',type:'choice',label:'소리 크기',options:[[0,'작게'],[1,'보통'],[2,'크게']],get:()=>S.vol,set:v=>{S.vol=v;ac();if(mg)mg.gain.value=.5*VOLM[v];sfx('ok')}},
