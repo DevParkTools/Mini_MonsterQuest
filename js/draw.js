@@ -33,7 +33,6 @@ let e=x;while(e<x1&&m.t[y*m.w+e+1]===WAT)e++;
 ctx.rect(x*TS,y*TS,(e-x+1)*TS,TS);x=e;n++}
 if(n){ctx.fillStyle=flowW.pattern(ctx,fr/60);ctx.fill()}
 ctx.restore()}
-let zoomFx=0;
 function drawWorld(){
 const m=cur,mw=m.w*TS,mh=m.h*TS;
 let cx=P1.x*TS+P1.ox+exo(P1)+8-(VW>>1),cy=P1.y*TS+P1.oy+eyo(P1)+8-72;
@@ -406,6 +405,5 @@ if(ui.scr)drawScr();
 if(ui.menu)drawMenu();
 if(ui.dlg)drawDlg();
 ctx.setTransform(K,0,0,K,0,0);
-if(zoomFx>0&&mode==='world')DPFx.blur(ctx,cv.width/2,cv.height*.47,zoomFx);
-if(flash){ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(0,0,VW,H)}
+if(flash){ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(0,0,VW,H)}
 if(fadeA>0){ctx.fillStyle='rgba(0,0,0,'+fadeA+')';ctx.fillRect(0,0,VW,H)}}
